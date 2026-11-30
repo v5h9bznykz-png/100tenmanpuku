@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>100点満腹 — ごはんの記録</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="100点満腹 ホーム"><span class="brand-mark">100</span><span>100点満腹</span></a>
+    <nav class="main-nav" aria-label="ページ内ナビゲーション"><a href="#meal-form">記録する</a><a href="#food-log">食べたもの</a><a href="#food-map">地図（調整中）</a><a href="#wishlist">食べたいもの</a></nav>
+    <span class="private-note"><span class="lock">●</span> あなただけのごはん記録</span>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="eyebrow">食べた日のことを、少しだけメモ</p><h1>最近、何がおいしかった？</h1><p class="lede">写真と点数で、食べたものを自分用にメモ。</p>
+      </div>
+      <div class="today-card"><span class="today-label">今日</span><strong id="today-date"></strong><span class="today-flower">✳</span></div>
+    </section>
+
+    <section id="featured-meal" class="featured-meal" aria-label="最近の一皿"></section>
+
+    <section class="summary" aria-label="今月の記録">
+      <div><span class="summary-label">今月の記録</span><strong id="month-count">0<span> 食</span></strong></div>
+      <div><span class="summary-label">今月の平均</span><strong id="month-average">—<span> / 100</span></strong></div>
+      <div class="summary-note"><span id="summary-message">今月の記録はまだありません</span></div>
+    </section>
+
+    <section class="food-map-section" id="food-map"><div class="map-under-construction"><span>ただいま調整中</span><p>ごはんの地図は、もう少しお待ちください。</p></div></section>
+    <div class="content-grid">
+      <section class="diary-section" id="food-log">
+        <div class="section-heading"><div><p class="eyebrow">これまでの記録</p><h2>食べたもの</h2></div><span class="entry-total" id="entry-total">0件</span></div>
+        <div class="filter-row" role="group" aria-label="記録の絞り込み">
+          <button class="filter active" data-filter="all">すべて</button><button class="filter" data-filter="5">お気に入り <span>♥</span></button>
+        </div>
+        <div id="entries" class="entries"></div>
+        <div id="empty-state" class="empty-state"><span class="empty-icon">♨</span><h3>まだ記録はありません</h3><p>食べたものを、ここに残していけます。</p></div>
+      </section>
+
+      <aside class="form-card">
+        <div class="form-heading"><span class="form-icon">＋</span><div><p class="eyebrow">新しい記録</p><h2>今日のごはんを記録</h2></div></div>
+        <form id="meal-form">
+          <label class="field-label" for="meal-name">何を食べた？ <span>必須</span></label>
+          <input id="meal-name" name="name" placeholder="例：商店街のオムライス" maxlength="60" required>
+          <div class="photo-field"><label class="field-label" for="meal-photo">ごはんの写真 <span class="optional">任意</span></label><label class="photo-picker" for="meal-photo"><span class="photo-icon">＋</span><span id="photo-prompt">写真を選ぶ <small>JPG・PNGなど</small></span></label><div class="photo-preview-wrap" id="photo-preview-wrap" hidden><img id="photo-preview" alt="選択したごはんの写真"><button class="remove-photo" id="remove-photo" type="button" aria-label="写真を外す">×</button></div><input id="meal-photo" name="photo" type="file" accept="image/*" hidden></div>
+          <div class="two-fields">
+            <div><label class="field-label" for="meal-date">食べた日</label><input id="meal-date" name="date" type="date" required></div>
+            <div><label class="field-label" for="meal-place">お店・場所</label><input id="meal-place" name="place" placeholder="例：喫茶モモ" maxlength="40"></div>
+          </div>
+          <fieldset class="criteria-field"><legend class="field-label">おいしさを5つの項目で採点 <span>各0〜20点</span></legend>
+            <div class="criterion"><label for="score-taste">味</label><input id="score-taste" name="taste" type="number" min="0" max="20" value="16" required><span>/ 20</span></div>
+            <div class="criterion"><label for="score-texture">食感</label><input id="score-texture" name="texture" type="number" min="0" max="20" value="16" required><span>/ 20</span></div>
+            <div class="criterion"><label for="score-appearance">見た目</label><input id="score-appearance" name="appearance" type="number" min="0" max="20" value="16" required><span>/ 20</span></div>
+            <div class="criterion"><label for="score-aroma">香り</label><input id="score-aroma" name="aroma" type="number" min="0" max="20" value="16" required><span>/ 20</span></div>
+            <div class="criterion"><label for="score-satisfaction">満足感</label><input id="score-satisfaction" name="satisfaction" type="number" min="0" max="20" value="16" required><span>/ 20</span></div>
+            <div class="total-score"><span>合計スコア</span><strong><output id="meal-rating">80</output><small> / 100</small></strong></div>
+            <p class="star-guide">星は合計点から自動で決まります　★ 0〜50　★★ 51〜85　★★★ 86〜100</p>
+          </fieldset>
+          <label class="field-label" for="meal-note">ひとことメモ <span class="optional">任意</span></label>
+          <textarea id="meal-note" name="note" rows="3" maxlength="240" placeholder="味や、その日のことなど"></textarea>
+          <button class="submit-button" type="submit">このごはんを記録する <span>→</span></button>
+          <p class="local-note">記録はこのブラウザ内に保存されます</p>
+        </form>
+      </aside>
+    </div>
+    <section class="wishlist-section" id="wishlist">
+      <div class="section-heading"><div><p class="eyebrow">あとで食べたい</p><h2>次に食べたいもの</h2></div><span class="entry-total" id="wish-total">0件</span></div>
+      <p class="wishlist-intro">気になった料理やお店を、忘れないうちに。</p>
+      <form id="wishlist-form" class="wishlist-form"><label class="visually-hidden" for="wish-name">食べたいもの</label><input id="wish-name" name="name" placeholder="例：話題のスパイスカレー" maxlength="80" required><button class="submit-button" type="submit">リストに追加 <span>＋</span></button></form>
+      <div id="wishlist-items" class="wishlist-items"></div>
+      <p id="wishlist-empty" class="wishlist-empty">まだメモはありません。</p>
+    </section>
+    <p id="star-announcement" class="visually-hidden" aria-live="polite"></p>
+    <footer>100点満腹</footer>
+  </main>
+</body>
+</html>
